@@ -32,6 +32,9 @@ public class MainFrame extends JFrame {
 
     private final ComponentAnimator animator = new ComponentAnimator();
     
+    // Constantes de diseño para facilitar ajustes de la comunidad
+    private static final int MENU_WIDTH = 150;
+    
     // Componentes del Menú Lateral
     private JPanel sideMenu;
     private JButton btnToggleMenu;
@@ -63,11 +66,13 @@ public class MainFrame extends JFrame {
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         getContentPane().setBackground(new Color(245, 245, 245));
+        
+        // TODO: Migrar a LayoutManagers para mejor escalabilidad (Sugerencia para Issues)
         setLayout(null);
 
         // 1. ================= PANEL DE LOGIN (CENTRO) =================
         JLabel title = new JLabel("INICIAR SESIÓN", SwingConstants.CENTER);
-        title.setFont(new Font("SansSerif", Font.BOLD, 20));
+        title.setFont(new Font("SansSerif", Font.BOLD, 18));
         title.setBounds(200, 50, 200, 40);
         add(title);
 
@@ -92,7 +97,7 @@ public class MainFrame extends JFrame {
         // 2. ================= MENÚ OCULTO (LATERAL) =================
         sideMenu = new JPanel();
         sideMenu.setBackground(new Color(33, 33, 33));
-        sideMenu.setBounds(-150, 0, 150, 450); // Empieza fuera de la vista (X = -150)
+        sideMenu.setBounds(-MENU_WIDTH, 0, MENU_WIDTH, 450); 
         sideMenu.setLayout(null);
 
         // Botones dentro del menú lateral
@@ -120,11 +125,11 @@ public class MainFrame extends JFrame {
     private void toggleMenu() {
         if (!isMenuOpen) {
             // Animación: Mueve el menú 150px a la derecha (lo muestra)
-            animator.animate(sideMenu, ComponentAnimator.Direction.RIGHT, 150, 5, 5);
+            animator.animate(sideMenu, ComponentAnimator.Direction.RIGHT, MENU_WIDTH, 5, 5);
             isMenuOpen = true;
         } else {
             // Animación: Mueve el menú 150px a la izquierda (lo oculta)
-            animator.animate(sideMenu, ComponentAnimator.Direction.LEFT, 150, 5, 5);
+            animator.animate(sideMenu, ComponentAnimator.Direction.LEFT, MENU_WIDTH, 5, 5);
             isMenuOpen = false;
         }
     }

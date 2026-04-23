@@ -2,6 +2,8 @@
 
 Librería de componentes Swing con animaciones fluidas y placeholders flotantes para aplicaciones Java modernas.
 
+![Demo de componentes](assets/Demo.gif)
+
 ## ✨ Características
 
 - **FloatingPlaceholders:** Etiquetas que se desplazan cuando el usuario interactúa con el campo.
